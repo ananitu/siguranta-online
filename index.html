@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siguranța în Online – Clasa a IV-a A</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Baloo+2:wght@700;800&display=swap');
+
+  :root {
+    --green:       #16a34a;
+    --green-dark:  #14532d;
+    --green-mid:   #22c55e;
+    --green-light: #bbf7d0;
+    --green-pale:  #f0fdf4;
+    --text:        #1a2e1a;
+    --text-muted:  #4b7a5a;
+    --yellow:      #ca8a04;
+    --yellow-bg:   #fefce8;
+    --yellow-brd:  #fde047;
+    --red:         #dc2626;
+    --red-bg:      #fef2f2;
+    --radius:      16px;
+    --shadow:      0 4px 24px rgba(22,163,74,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #edf7ee;
+    font-family: 'Poppins', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    padding: 24px 16px 48px;
+  }
+
+  .page-frame {
+    max-width: 880px;
+    margin: 0 auto;
+    background: #fff;
+    border: 4px solid var(--green);
+    border-radius: 28px;
+    box-shadow: 0 0 0 8px rgba(187,247,208,0.55), 0 12px 48px rgba(22,163,74,0.15);
+    overflow: hidden;
+  }
+
+  header {
+    background: var(--green-dark);
+    padding: 26px 36px 22px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--green-mid), var(--green-light), var(--green-mid));
+  }
+  .header-icon {
+    font-size: 44px;
+    flex-shrink: 0;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px rgba(74,222,128,0.5));
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+  }
+  .header-text h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(1.4rem, 3.5vw, 2rem);
+    color: #fff;
+    line-height: 1.15;
+  }
+  .header-text .tagline {
+    font-size: 0.85rem;
+    color: var(--green-light);
+    font-weight: 600;
+    margin-top: 3px;
+    letter-spacing: 0.5px;
+  }
+  .class-badge {
+    margin-left: auto;
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.45);
+    border-radius: 50px;
+    padding: 9px 22px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1rem;
+    color: #fff;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .content { padding: 36px 40px 44px; }
+
+  .intro-screen { text-align: center; }
+  .intro-emoji { font-size: 68px; display: block; margin-bottom: 18px; }
+  .intro-screen h2 {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    color: var(--green-dark);
+    margin-bottom: 14px;
+  }
+  .intro-screen p {
+    font-size: 0.98rem;
+    line-height: 1.8;
+    color: #374151;
+    margin-bottom: 12px;
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .intro-rules {
+    background: var(--green-pale);
+    border: 2px solid var(--green-light);
+    border-radius: var(--radius);
+    padding: 22px 28px;
+    margin: 26px auto;
+    max-width: 520px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .rule {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .rule-icon {
+    background: var(--green-light);
+    border-radius: 50%;
+    width: 34px; height: 34px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .btn-start {
+    background: var(--green);
+    color: #fff;
+    border: none;
+    padding: 15px 50px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.25rem;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(22,163,74,0.35);
+    transition: all 0.2s;
+    margin-top: 8px;
+  }
+  .btn-start:hover { background: var(--green-dark); transform: translateY(-3px); }
+
+  .progress-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 26px;
+  }
+  .progress-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+  .progress-track {
+    flex: 1;
+    height: 10px;
+    background: var(--green-pale);
+    border: 1.5px solid var(--green-light);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green), var(--green-mid));
+    border-radius: 99px;
+    transition: width 0.5s ease;
+  }
+  .progress-count {
+    font-family: 'Baloo 2', cursive;
+    font-size: 0.98rem;
+    color: var(--green);
+    white-space: nowrap;
+    font-weight: 700;
+  }
+
+  .q-card {
+    background: #fff;
+    border: 2px solid var(--green-light);
+    border-radius: var(--radius);
+    padding: 30px 34px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+    position: relative;
+    overflow: hidden;
+    animation: slideIn 0.4s ease;
+  }
+  @keyframes slideIn {
+    from { opacity:0; transform: translateY(18px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+  .q-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--green-dark), var(--green-mid));
+  }
+  .q-number {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--green);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .q-text {
+    font-size: clamp(1rem, 2.2vw, 1.2rem);
+    font-weight: 700;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  .q-emoji { font-size: 1.5rem; margin-right: 8px; vertical-align: middle; }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+    margin-top: 22px;
+  }
+  .opt-btn {
+    background: var(--green-pale);
+    border: 2px solid var(--green-light);
+    border-radius: 12px;
+    padding: 15px 16px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.93rem;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.18s;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    line-height: 1.45;
+  }
+  .opt-btn:hover { background: var(--green-light); border-color: var(--green); transform: translateY(-2px); }
+  .opt-letter {
+    background: #fff;
+    border: 2px solid var(--green-light);
+    border-radius: 8px;
+    min-width: 30px; height: 30px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Baloo 2', cursive;
+    font-size: 0.9rem;
+    color: var(--green);
+    flex-shrink: 0;
+  }
+  .opt-btn.correct { background: #dcfce7; border-color: var(--green); box-shadow: 0 0 0 3px rgba(22,163,74,0.2); }
+  .opt-btn.correct .opt-letter { background: var(--green); border-color: var(--green); color: #fff; }
+  .opt-btn.wrong { background: var(--red-bg); border-color: var(--red); opacity: 0.55; }
+  .opt-btn.wrong .opt-letter { background: var(--red-bg); border-color: var(--red); color: var(--red); }
+  .opt-btn:disabled { cursor: default; transform: none; }
+
+  .answer-box {
+    background: var(--green-pale);
+    border: 2px solid var(--green);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-top: 18px;
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity:0; transform: translateY(8px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+  .correct-label { font-size: 0.78rem; font-weight: 800; color: var(--green); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 7px; }
+  .explanation { font-size: 0.95rem; font-weight: 600; color: var(--text); line-height: 1.65; margin-bottom: 14px; }
+  .stiati-ca { background: var(--yellow-bg); border-left: 4px solid var(--yellow-brd); border-radius: 0 10px 10px 0; padding: 13px 15px; }
+  .sc-label { font-size: 0.75rem; font-weight: 800; color: var(--yellow); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px; }
+  .stiati-ca p { font-size: 0.91rem; color: #713f12; line-height: 1.65; font-weight: 600; }
+
+  .nav-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+  .btn-reveal {
+    background: var(--green); color: #fff; border: none;
+    padding: 12px 28px; font-family: 'Baloo 2', cursive; font-size: 1rem;
+    border-radius: 50px; cursor: pointer; transition: all 0.2s;
+    box-shadow: 0 4px 16px rgba(22,163,74,0.25);
+  }
+  .btn-reveal:hover { background: var(--green-dark); transform: translateY(-2px); }
+  .btn-reveal:disabled { opacity: 0.4; cursor: default; transform: none; }
+  .btn-next {
+    background: #fff; color: var(--green); border: 2px solid var(--green);
+    padding: 12px 28px; font-family: 'Baloo 2', cursive; font-size: 1rem;
+    border-radius: 50px; cursor: pointer; transition: all 0.2s; display: none;
+  }
+  .btn-next:hover { background: var(--green-pale); transform: translateY(-2px); }
+
+  .final-screen { text-align: center; display: none; }
+  .trophy { font-size: 76px; display: block; margin-bottom: 14px; animation: float 2s ease-in-out infinite; }
+  .final-screen h2 { font-family: 'Baloo 2', cursive; font-size: clamp(1.6rem, 4vw, 2.2rem); color: var(--green-dark); margin-bottom: 12px; }
+  .final-screen > p { font-size: 0.97rem; color: #374151; line-height: 1.8; margin-bottom: 22px; max-width: 560px; margin-left: auto; margin-right: auto; }
+  .rules-final { background: var(--green-pale); border: 2px solid var(--green-light); border-radius: var(--radius); padding: 22px 26px; text-align: left; margin: 0 auto 26px; max-width: 580px; }
+  .rules-final h3 { font-family: 'Baloo 2', cursive; font-size: 1.1rem; color: var(--green-dark); margin-bottom: 14px; }
+  .rule-item { display: flex; align-items: flex-start; gap: 11px; margin-bottom: 11px; font-size: 0.93rem; font-weight: 600; line-height: 1.5; color: var(--text); }
+  .rule-num { background: var(--green); color: #fff; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-family: 'Baloo 2', cursive; font-size: 0.82rem; flex-shrink: 0; margin-top: 2px; }
+  .btn-restart { background: var(--green); color: #fff; border: none; padding: 14px 42px; font-family: 'Baloo 2', cursive; font-size: 1.15rem; border-radius: 50px; cursor: pointer; box-shadow: 0 4px 20px rgba(22,163,74,0.35); transition: all 0.2s; }
+  .btn-restart:hover { background: var(--green-dark); transform: translateY(-3px); }
+
+  .quiz-wrap { display: none; }
+  .confetti-wrap { position: fixed; inset: 0; pointer-events: none; overflow: hidden; display: none; z-index: 100; }
+  .confetti-dot { position: absolute; border-radius: 50%; animation: fall 2.5s ease-in forwards; }
+  @keyframes fall {
+    0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  @media (max-width: 580px) {
+    .page-frame { border-radius: 18px; }
+    .content { padding: 22px 18px 30px; }
+    header { padding: 18px 18px 16px; gap: 12px; }
+    .options-grid { grid-template-columns: 1fr; }
+    .class-badge { display: none; }
+    .q-card { padding: 22px 18px; }
+  }
+
+  .btn-story {
+    display: none;
+    margin: 10px auto 0;
+    padding: 10px 22px;
+    background: #16a34a;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-story:hover { background: #15803d; }
+
+</style>
+</head>
+<body>
+
+<div class="confetti-wrap" id="confetti"></div>
+
+<div class="page-frame">
+  <header>
+    <div class="header-icon">🛡️</div>
+    <div class="header-text">
+      <h1>Siguranța în Online</h1>
+      <div class="tagline">Chestionar interactiv</div>
+    </div>
+    <div class="class-badge">Clasa a IV-a A</div>
+  </header>
+
+  <div class="content">
+
+    <div class="intro-screen" id="introScreen">
+      <span class="intro-emoji">👋</span>
+      <h2>Bună ziua, clasa a IV-a A!</h2>
+      <p>
+        Știm că petreceți mult timp în mediul online — fie că vă uitați la videoclipuri,
+        jucați jocuri sau vorbiți cu prietenii. Internetul este un loc minunat,
+        plin de lucruri interesante de descoperit!
+      </p>
+      <p>
+        Dar, la fel ca în viața reală, există și câteva reguli importante de urmat
+        pentru a fi în siguranță. Astăzi vom descoperi împreună cât de multe știți
+        deja — și promitem că veți afla și lucruri surprinzătoare!
+      </p>
+      <div class="intro-rules">
+        <div class="rule"><div class="rule-icon">❓</div><span>Citim împreună întrebarea</span></div>
+        <div class="rule"><div class="rule-icon">🙋</div><span>Voi vă gândiți la un răspuns</span></div>
+        <div class="rule"><div class="rule-icon">✅</div><span>Verificăm răspunsul</span></div>
+        <div class="rule"><div class="rule-icon">💡</div><span>Descoperiți un fapt surprinzător</span></div>
+      </div>
+      <button class="btn-start" id="btnStart">Să începem! 🎯</button>
+    </div>
+
+    <div class="quiz-wrap" id="quizScreen">
+      <div class="progress-bar-wrap">
+        <span class="progress-label">Progres</span>
+        <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+        <span class="progress-count" id="progressCount">0 / 13</span>
+      </div>
+      <div class="q-card" id="qCard">
+        <div class="q-number" id="qNumber">ÎNTREBAREA 1 din 10</div>
+        <div class="q-text" id="qText"></div>
+        <div class="options-grid" id="optionsGrid"></div>
+        <div class="answer-box" id="answerBox">
+          <div class="correct-label">✅ Răspuns corect</div>
+          <div class="explanation" id="explanation"></div>
+          <div class="stiati-ca">
+            <div class="sc-label">💡 Știați că...</div>
+            <p id="stiatiCa"></p>
+          </div>
+        </div>
+      </div>
+      <div class="nav-row">
+        <button class="btn-reveal" id="btnReveal">👀 Arată răspunsul</button>
+        <button class="btn-next" id="btnNext">Întrebarea următoare →</button>
+        <button class="btn-story" id="btnStory" onclick="openStoryModal()">📖 Vezi povestea Webster</button>
+      </div>
+    </div>
+
+    <div class="final-screen" id="finalScreen">
+      <span class="trophy" id="scoreEmoji">🏆</span>
+      <h2 id="scoreTitleEl" style="margin-bottom:6px;">Felicitări!</h2>
+      <p id="scoreMsg" style="margin-bottom:20px; font-size:1rem; line-height:1.6;"></p>
+
+      <div style="background:#f0fdf4; border:2px solid #86efac; border-radius:16px; padding:20px 24px; margin-bottom:22px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span style="font-weight:700; font-size:1rem; color:#15803d;">Scorul tău</span>
+          <span style="font-size:1.1rem; font-weight:800; color:#15803d;">
+            <span id="scoreNumber">0 / 16</span>
+            &nbsp;·&nbsp;
+            <span id="scorePct">0%</span>
+          </span>
+        </div>
+        <div style="background:#dcfce7; border-radius:999px; height:14px; overflow:hidden;">
+          <div id="scoreBar" style="height:100%; border-radius:999px; transition:width 1s ease; width:0%;"></div>
+        </div>
+      </div>
+
+      <div class="rules-final">
+        <h3>⭐ Cele 5 reguli de aur</h3>
+        <div class="rule-item"><div class="rule-num">1</div><span>🔒 Nu dau date personale (nume complet, adresă, școală, telefon) nimănui online</span></div>
+        <div class="rule-item"><div class="rule-num">2</div><span>🤫 Parola mea este secretul meu — nu o spun nici prietenilor</span></div>
+        <div class="rule-item"><div class="rule-num">3</div><span>🛑 Dacă ceva mă deranjează online, nu răspund și spun unui adult de încredere</span></div>
+        <div class="rule-item"><div class="rule-num">4</div><span>📸 Nu trimit și nu accept poze sau informații de la necunoscuți</span></div>
+        <div class="rule-item"><div class="rule-num">5</div><span>🆘 Știu că pot cere ajutor la 112 (gratuit, 24/24) sau unui adult de încredere</span></div>
+      </div>
+      <button class="btn-restart" id="btnRestart">🔄 Reia chestionarul</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+var questions = [
+  {
+    emoji: "💻",
+    text: "Ce informatii despre tine ai voie sa dai unui prieten nou pe care l-ai cunoscut pe un joc sau pe chat?",
+    options: [
+      { letter: "A", text: "Numele complet, scoala si adresa mea" },
+      { letter: "B", text: "O porecla sau un prenume, nimic altceva" },
+      { letter: "C", text: "Numarul de telefon al parintilor" },
+      { letter: "D", text: "Toate - daca pare o persoana draguta" }
+    ],
+    correct: 1,
+    explanation: "Online, poti spune o porecla sau un prenume, dar niciodata adresa, scoala, numarul de telefon sau pozele tale.",
+    stiatiCa: "Pe internet, o persoana care pare un copil de 10 ani poate fi de fapt un adult! Nimeni nu poate verifica asta. (Brosura Websterii pe Internet - Politia Romana)"
+  },
+  {
+    emoji: "🎮",
+    text: "Un necunoscut pe un joc online iti spune ca e si el de 10 ani si vrea sa va intalniti in parc. Ce faci?",
+    options: [
+      { letter: "A", text: "Merg, ca pare un copil ca mine" },
+      { letter: "B", text: "Ii dau adresa mea sa vina el la mine" },
+      { letter: "C", text: "Refuz si spun imediat parintilor" },
+      { letter: "D", text: "Merg, dar ii spun prietenului meu" }
+    ],
+    correct: 2,
+    explanation: "Refuzi si spui imediat parintilor! Nu te intalnesti niciodata cu cineva cunoscut doar online fara acordul si prezenta unui adult.",
+    stiatiCa: "Pe internet este aproape imposibil sa stii daca varsta, numele sau pozele unei persoane sunt reale. (Brosura Smartphone - Ora de Net / Salvati Copiii)"
+  },
+  {
+    emoji: "📷",
+    text: "La ce trebuie sa fii atent(a) atunci cand conversezi cu cineva pe net si iti cere sa-i trimiti poze cu tine?",
+    options: [
+      { letter: "A", text: "Sunt liber sa fac ce vreau cu pozele mele" },
+      { letter: "B", text: "Nu trimit nimanui poze care-mi pot afecta mai tarziu imaginea sau cu care pot fi santajat(a)" },
+      { letter: "C", text: "Ne stim de ceva vreme de pe net, asa ca este de incredere, pot sa-i trimit poze" }
+    ],
+    correct: 1,
+    explanation: "Odata trimisa, o poza nu mai poate fi stearsa cu adevarat. Cineva pe care l-ai cunoscut doar online NU este o persoana de incredere, indiferent cat de mult timp va cunoasteti virtual.",
+    stiatiCa: "Multi copii sunt santajati cu poze trimise online. Nu trimite niciodata poze cu tine unor persoane cunoscute doar pe internet - nu stii niciodata cine este cu adevarat! (Game Chat + Poza este doar pentru tine - Websterii)"
+  },
+  {
+    emoji: "📸",
+    text: "Prietenul tau iti trimite o poza amuzanta cu un coleg de clasa, fara stirea lui. O dai mai departe?",
+    options: [
+      { letter: "A", text: "Da, e amuzanta, de ce nu?" },
+      { letter: "B", text: "Nu, pentru ca poate rani pe cineva" },
+      { letter: "C", text: "Doar daca o trimit unui singur prieten" },
+      { letter: "D", text: "Da, dar sterg imediat dupa" }
+    ],
+    correct: 1,
+    explanation: "Nu dai mai departe! Odata trimisa, o poza nu mai poate fi stearsa cu adevarat. Poate ajunge oriunde si poate rani pe cineva.",
+    stiatiCa: "Tot ce postezi online lasa o amprenta digitala care poate fi vazuta de alte persoane chiar si dupa ani de zile. Gandeste-te inainte sa dai share! (Distribuie cu Prudenta - Eroii Internetului)"
+  },
+  {
+    emoji: "🔐",
+    text: "Care dintre aceste parole este cea mai sigura?",
+    options: [
+      { letter: "A", text: "ana2015" },
+      { letter: "B", text: "parolamea" },
+      { letter: "C", text: "Fl0@re#7!" },
+      { letter: "D", text: "12345678" }
+    ],
+    correct: 2,
+    explanation: "Fl0@re#7! este cea mai sigura - are litere mari si mici, cifre si caractere speciale. Parola nu se spune NIMANUI, nici celui mai bun prieten!",
+    stiatiCa: "O parola ca ana2015 (prenume + an de nastere) poate fi ghicita de un hacker in cateva secunde! (Activitatea Eroii Internetului - Securizeaza Secretele)"
+  },
+  {
+    emoji: "🎁",
+    text: "Primesti un mesaj: Felicitari! Ai castigat un telefon nou! Apasa AICI si introdu numele si adresa ta. Ce faci?",
+    options: [
+      { letter: "A", text: "Apas imediat - ce noroc am!" },
+      { letter: "B", text: "Arat mesajul unui parinte inainte sa fac orice" },
+      { letter: "C", text: "Completez doar numele, nu si adresa" },
+      { letter: "D", text: "Il trimit si prietenilor sa castige si ei" }
+    ],
+    correct: 1,
+    explanation: "Arati intotdeauna unui parinte astfel de mesaje! Mesajele care promit premii si cer date personale sunt aproape intotdeauna inselatorie.",
+    stiatiCa: "Escrocii folosesc mesaje cu premii false pentru a fura datele personale. Daca suna prea frumos ca sa fie adevarat, probabil ca nu e! (Brosura Websterii pe Internet)"
+  },
+  {
+    emoji: "🎯",
+    text: "Un prieten iti trimite un link zicand: E super tare, da click! dar nu iti spune ce este. Ce faci?",
+    options: [
+      { letter: "A", text: "Dau click imediat - e de la un prieten, e sigur" },
+      { letter: "B", text: "Intai il intreb pe prieten ce este link-ul" },
+      { letter: "C", text: "Il trimit mai departe fara sa il deschid" },
+      { letter: "D", text: "Il deschid, dar nu descarc nimic" }
+    ],
+    correct: 1,
+    explanation: "Intotdeauna intrebi ce este un link inainte sa dai click! Uneori conturile prietenilor pot fi compromise si linkurile trimise pot contine virusi.",
+    stiatiCa: "Multi virusi informatici se raspandesc prin linkuri trimise de conturi de prieteni compromise de hackeri. Gandeste inainte sa dai click! (Brosura Websterii pe Internet)"
+  },
+  {
+    emoji: "🛍️",
+    text: "Ce faci cand primesti o oferta foarte buna la un produs care, de obicei, este foarte scump?",
+    options: [
+      { letter: "A", text: "Probabil e o incercare de a-mi fura datele personale si o ignor" },
+      { letter: "B", text: "De cand mi-l doream! Imi bag datele si am luat oferta" },
+      { letter: "C", text: "Este bine sa profit si o trimit si la prietenii mei" }
+    ],
+    correct: 0,
+    explanation: "Ofertele prea bune pentru a fi adevarate sunt aproape intotdeauna capcane! Inainte sa dai orice date, verifica sursa. Daca e prea ieftin, probabil e o escrocherie.",
+    stiatiCa: "Escrocii folosesc oferte false pentru a colecta date personale sau bani. Intotdeauna cauta produsul pe site-ul oficial inainte sa dai click pe oferte nesolicitate! (Produse Fake - Websterii S4)"
+  },
+  {
+    emoji: "📱",
+    text: "Gasesti pe TikTok un videoclip care spune ca daca bei un anumit suc devii mai destept. Il crezi?",
+    options: [
+      { letter: "A", text: "Da, daca are multe vizualizari trebuie sa fie adevarat" },
+      { letter: "B", text: "Nu neaparat - verific din alte surse" },
+      { letter: "C", text: "Da, daca l-a postat un influencer cunoscut" },
+      { letter: "D", text: "Nu ma intereseaza deloc" }
+    ],
+    correct: 1,
+    explanation: "Nu tot ce vedem online este adevarat! Trebuie sa verificam informatiile din mai multe surse inainte sa le credem sau sa le distribuim.",
+    stiatiCa: "48% dintre copii verifica rar sau deloc daca o informatie citita online este adevarata. Gandirea critica este o superputere! (Studiu Salvati Copiii Romania)"
+  },
+  {
+    emoji: "😔",
+    text: "Esti in grupul clasei pe WhatsApp si colegii scriu lucruri rautacioase despre un coleg. Ce faci?",
+    options: [
+      { letter: "A", text: "Rad si eu - e amuzant" },
+      { letter: "B", text: "Nu fac nimic, nu e treaba mea" },
+      { letter: "C", text: "Ii spun unui adult de incredere" },
+      { letter: "D", text: "Ies din grup fara sa zic nimic" }
+    ],
+    correct: 2,
+    explanation: "Cel mai curajos lucru e sa spui unui adult de incredere - profesor sau parinte. Tacerea poate parea ca esti de acord cu ce se intampla.",
+    stiatiCa: "Cyberbullying-ul afecteaza 1 din 2 copii din Romania. Dar daca cineva cere ajutor, lucrurile se pot schimba! (Brosura Websterii - Hartuire sau Curaj)"
+  },
+  {
+    emoji: "🆘",
+    text: "Daca cineva online te deranjeaza sau te sperie si nu stii ce sa faci, la cine apelezi?",
+    options: [
+      { letter: "A", text: "Nu spun nimanui, ma descurc singur" },
+      { letter: "B", text: "La un adult de incredere - parinte sau profesor" },
+      { letter: "C", text: "Incerc sa rezolv eu cu persoana respectiva" },
+      { letter: "D", text: "Sterg aplicatia si gata" }
+    ],
+    correct: 1,
+    explanation: "Spui unui adult de incredere - parinte sau profesor. Poti suna si la 112 (numarul de urgenta, gratuit, 24 de ore din 24)!",
+    stiatiCa: "Doar 2 din 10 copii care trec prin situatii neplacute online aleg sa ceara ajutor. Nu trebuie sa treci singur prin asta! (Ora de Net / Salvati Copiii)"
+  },
+  {
+    emoji: "⚖️",
+    text: "Pot fi pedepsit daca fac glume despre un prieten pe social media?",
+    options: [
+      { letter: "A", text: "Nu, dar prietenul se va supara" },
+      { letter: "B", text: "Da, prietenul poate sa se razbune" },
+      { letter: "C", text: "Nu, pe internet pot face si spune ce vreau" },
+      { letter: "D", text: "Da, prietenul si parintii sai pot face plangere la scoala si la Politie" }
+    ],
+    correct: 3,
+    explanation: "Da! Glumele rautacioase online pot fi considerate cyberbullying. Prietenul si parintii lui pot face plangere la scoala sau chiar la Politie. Gandeste-te inainte sa postezi!",
+    stiatiCa: "Cyberbullying-ul este pedepsit prin lege in Romania. Chiar daca pare o gluma, o postare rautacioasa poate rani profund si poate avea consecinte serioase. (Hărtuire sau Curaj - Websterii S4)"
+  },
+  {
+    emoji: "🔒",
+    text: "Pe WhatsApp, cine poate vedea poza ta de profil daca nu schimbi setarile implicite?",
+    options: [
+      { letter: "A", text: "Doar prietenii mei salvati in telefon" },
+      { letter: "B", text: "Orice utilizator de WhatsApp din lume" },
+      { letter: "C", text: "Nimeni, poza e privata automat" },
+      { letter: "D", text: "Doar persoanele din grupurile mele" }
+    ],
+    correct: 1,
+    explanation: "Implicit, orice utilizator de WhatsApp iti poate vedea poza de profil! De aceea e important sa intram in Setari, Confidentialitate si sa setam Doar contactele mele.",
+    stiatiCa: "WhatsApp permite controlul complet al confidentialitatii: poti alege cine vede poza, ultima accesare si starea ta. Setarile implicite sunt deschise pentru toata lumea! (WhatsApp Help Center)"
+  }
+];
+
+
+// Story images mapped by question index (0-based)
+var storyImages = {};
+storyImages[0] = { src: "./images/game_chat.png", title: "Game Chat", subtitle: "Sezonul 3 - Websterii" };
+storyImages[1] = { src: "./images/game_chat.png", title: "Game Chat", subtitle: "Sezonul 3 - Websterii" };
+// Q3 (index 2) - fara poveste
+// Q4 (index 3) - fara poveste
+// Q5 (index 4, fost Q6) - fara poveste
+storyImages[5] = { src: "./images/apel_socant.png", title: "Apel Socant", subtitle: "Sezonul 4 - Websterii" };
+storyImages[6] = { src: "./images/apel_socant.png", title: "Apel Socant", subtitle: "Sezonul 4 - Websterii" };
+storyImages[7] = { src: "./images/produse_fake.png", title: "Produse Fake", subtitle: "Sezonul 4 - Websterii" };
+storyImages[8] = { src: "./images/rabbit_hole.png", title: "Rabbit Hole", subtitle: "Sezonul 3 - Websterii" };
+storyImages[9] = { src: "./images/hartuire_curaj.png", title: "Hartuire sau Curaj", subtitle: "Sezonul 4 - Websterii" };
+storyImages[10] = { src: "./images/hartuire_curaj.png", title: "Hartuire sau Curaj", subtitle: "Sezonul 4 - Websterii" };
+storyImages[11] = { src: "./images/hartuire_curaj.png", title: "Hartuire sau Curaj", subtitle: "Sezonul 4 - Websterii" };
+// Q13 (index 12, fost Q14 LITERE MARI) - fara poveste
+storyImages[12] = { src: "./images/atunci_buna.png", title: "#Atunci Buna", subtitle: "Sezonul 1 - Websterii" };
+
+var current = 0;
+var revealed = false;
+var score = 0;
+
+function startQuiz() {
+  document.getElementById("introScreen").style.display = "none";
+  document.getElementById("quizScreen").style.display = "block";
+  loadQuestion(0);
+}
+
+function loadQuestion(idx) {
+  var q = questions[idx];
+  revealed = false;
+
+  document.getElementById("qNumber").textContent = "INTREBAREA " + (idx + 1) + " din " + questions.length;
+  document.getElementById("qText").innerHTML = "<span class=\"q-emoji\">" + q.emoji + "</span>" + q.text;
+
+  var grid = document.getElementById("optionsGrid");
+  grid.innerHTML = "";
+  q.options.forEach(function(opt, i) {
+    var btn = document.createElement("button");
+    btn.className = "opt-btn";
+    btn.innerHTML = "<div class=\"opt-letter\">" + opt.letter + "</div><span>" + opt.text + "</span>";
+    (function(index){ btn.onclick = function(){ selectAnswer(index); }; })(i);
+    grid.appendChild(btn);
+  });
+
+  document.getElementById("answerBox").style.display = "none";
+  document.getElementById("btnReveal").style.display = "inline-block";
+  document.getElementById("btnReveal").disabled = false;
+  document.getElementById("btnNext").style.display = "none";
+  document.getElementById("btnStory").style.display = "none";
+
+  document.getElementById("progressFill").style.width = (idx / questions.length * 100) + "%";
+  document.getElementById("progressCount").textContent = idx + " / " + questions.length;
+
+  var card = document.getElementById("qCard");
+  card.style.animation = "none";
+  void card.offsetHeight;
+  card.style.animation = "slideIn 0.4s ease";
+}
+
+function selectAnswer(selectedIdx) {
+  if (revealed) return;
+  revealed = true;
+  var q = questions[current];
+  if (selectedIdx === q.correct) score++;
+  document.querySelectorAll(".opt-btn").forEach(function(btn, i) {
+    btn.disabled = true;
+    if (i === q.correct) btn.classList.add("correct");
+    else if (i === selectedIdx) btn.classList.add("wrong");
+    else btn.style.opacity = "0.35";
+  });
+  showAnswerBox();
+}
+
+function revealAnswer() {
+  if (revealed) return;
+  revealed = true;
+  var q = questions[current];
+  document.querySelectorAll(".opt-btn").forEach(function(btn, i) {
+    btn.disabled = true;
+    if (i === q.correct) btn.classList.add("correct");
+    else btn.style.opacity = "0.35";
+  });
+  document.getElementById("btnReveal").disabled = true;
+  showAnswerBox();
+}
+
+function showAnswerBox() {
+  var q = questions[current];
+  document.getElementById("explanation").textContent = q.explanation;
+  document.getElementById("stiatiCa").textContent = q.stiatiCa;
+  var box = document.getElementById("answerBox");
+  box.style.display = "block";
+  box.style.animation = "none";
+  void box.offsetHeight;
+  box.style.animation = "fadeIn 0.4s ease";
+  document.getElementById("btnReveal").style.display = "none";
+  var btnNext = document.getElementById("btnNext");
+  btnNext.style.display = "inline-block";
+  btnNext.textContent = current === questions.length - 1 ? "🏆 Vezi concluziile" : "Intrebarea urmatoare →";
+  
+  // Show story button if available for this question
+  var btnStory = document.getElementById("btnStory");
+  if (storyImages[current]) {
+    btnStory.style.display = "inline-block";
+  } else {
+    btnStory.style.display = "none";
+  }
+}
+
+function nextQuestion() {
+  current++;
+  if (current >= questions.length) showFinal();
+  else loadQuestion(current);
+}
+
+function showFinal() {
+  document.getElementById("quizScreen").style.display = "none";
+  document.getElementById("finalScreen").style.display = "block";
+  document.getElementById("progressFill").style.width = "100%";
+  document.getElementById("progressCount").textContent = questions.length + " / " + questions.length;
+
+  var pct = Math.round((score / questions.length) * 100);
+  var emoji, title, msg, color;
+
+  if (pct === 100) {
+    emoji = "🏆"; title = "Expert în siguranță digitală!";
+    msg = "Felicitări! Ai răspuns corect la toate întrebările. Ești un adevărat campion al siguranței online — prietenii tăi sunt norocoși să te aibă alături!";
+    color = "#16a34a";
+  } else if (pct >= 75) {
+    emoji = "⭐"; title = "Super! Știi să te protejezi online!";
+    msg = "Foarte bine! Cunoști majoritatea regulilor importante. Mai exersează puțin la întrebările la care ai greșit și vei fi un expert desăvârșit!";
+    color = "#2563eb";
+  } else if (pct >= 50) {
+    emoji = "💪"; title = "Bun început — mai ai de învățat!";
+    msg = "Ai trecut jumătate! Ești pe drumul cel bun. Recitește sfaturile de la întrebările la care ai greșit — fiecare greșeală e o lecție valoroasă!";
+    color = "#d97706";
+  } else {
+    emoji = "📚"; title = "Hai să mai exersăm împreună!";
+    msg = "Internetul are multe capcane, dar acum știi mai mult decât înainte! Reia chestionarul și vei vedea cum scorul tău crește. Poți face asta — succes!";
+    color = "#dc2626";
+  }
+
+  document.getElementById("scoreEmoji").textContent = emoji;
+  document.getElementById("scoreTitleEl").textContent = title;
+  document.getElementById("scoreMsg").textContent = msg;
+  document.getElementById("scoreNumber").textContent = score + " / " + questions.length;
+  document.getElementById("scorePct").textContent = pct + "%";
+  document.getElementById("scoreBar").style.width = pct + "%";
+  document.getElementById("scoreBar").style.background = color;
+  document.getElementById("scoreTitleEl").style.color = color;
+
+  launchConfetti();
+}
+
+function restartQuiz() {
+  current = 0;
+  revealed = false;
+  score = 0;
+  document.getElementById("finalScreen").style.display = "none";
+  document.getElementById("quizScreen").style.display = "block";
+  loadQuestion(0);
+}
+
+function launchConfetti() {
+  var wrap = document.getElementById("confetti");
+  wrap.style.display = "block";
+  wrap.innerHTML = "";
+  var colors = ["#4ade80","#86efac","#fde047","#fb923c","#a78bfa","#38bdf8","#16a34a"];
+  for (var i = 0; i < 70; i++) {
+    var dot = document.createElement("div");
+    dot.className = "confetti-dot";
+    dot.style.left = (Math.random() * 100) + "vw";
+    dot.style.top = "-20px";
+    dot.style.background = colors[Math.floor(Math.random() * colors.length)];
+    dot.style.animationDelay = (Math.random() * 1.5) + "s";
+    dot.style.animationDuration = (1.5 + Math.random() * 1.5) + "s";
+    var size = (6 + Math.random() * 8) + "px";
+    dot.style.width = size; dot.style.height = size;
+    wrap.appendChild(dot);
+  }
+  setTimeout(function(){ wrap.style.display = "none"; }, 4000);
+}
+
+
+function openStoryModal() {
+  var story = storyImages[current];
+  if (!story) return;
+  document.getElementById("modalImage").src = story.src;
+  document.getElementById("modalTitle").textContent = story.title;
+  document.getElementById("modalSubtitle").textContent = story.subtitle;
+  var modal = document.getElementById("storyModal");
+  modal.style.display = "block";
+  document.body.style.overflow = "hidden";
+  modal.onclick = function(e) { if (e.target === modal) closeStoryModal(); };
+}
+
+function closeStoryModal() {
+  document.getElementById("storyModal").style.display = "none";
+  document.body.style.overflow = "";
+}
+
+// Close on backdrop click - attached inside openStoryModal to ensure element exists
+
+document.getElementById("btnStart").addEventListener("click", startQuiz);
+document.getElementById("btnReveal").addEventListener("click", revealAnswer);
+document.getElementById("btnNext").addEventListener("click", nextQuestion);
+document.getElementById("btnRestart").addEventListener("click", restartQuiz);
+</script>
+
+<!-- Story Modal -->
+<div id="storyModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:1000; overflow-y:auto; padding:20px; box-sizing:border-box;">
+  <div style="max-width:700px; margin:0 auto; background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 8px 40px rgba(0,0,0,0.4);">
+    <div style="background:#16a34a; padding:16px 20px; display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <div style="color:#fff; font-weight:700; font-size:1.1rem;" id="modalTitle">Game Chat</div>
+        <div style="color:#bbf7d0; font-size:0.85rem;" id="modalSubtitle">Sezonul 3 - Websterii</div>
+      </div>
+      <button onclick="closeStoryModal()" style="background:rgba(255,255,255,0.2); border:none; color:#fff; border-radius:50%; width:36px; height:36px; font-size:1.2rem; cursor:pointer; line-height:1;">✕</button>
+    </div>
+    <img id="modalImage" src="" alt="Povestea Webster" style="width:100%; display:block;" />
+  </div>
+</div>
+
+</body>
+</html>
